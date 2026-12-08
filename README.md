@@ -27,10 +27,8 @@ npx skills add AshutoshDM1/skills
 
 | Skill | Description |
 | :--- | :--- |
-| **[`modular-nextjs-website`](./skills/modular-nextjs-website)** | Website Modular Architecture for Next.js landing pages, marketing sites, and brand portfolios. |
-| **[`modular-nextjs-webapp`](./skills/modular-nextjs-webapp)** | Webapp Modular Architecture for Next.js SaaS products, dashboards, and complex portals. |
-| **[`modular-react-website`](./skills/modular-react-website)** | Website Modular Architecture for React & Vite landing pages, portfolios, and content sites. |
-| **[`rules`](./skills/rules)** | Strict fail-fast env policy, Tailwind v4 standards, and modular guidelines. |
+| **[`production-website-codebase`](./skills/production-website-codebase)** | Unified Next.js website architecture skill with interactive scope selection (`Execute Everything` or specific sub-skills: modern frontend stack, API service client, TanStack Query data fetching, modular `src/modules/` routing, `src/shared/` starter blocks, component architecture, and modular SEO/JSON-LD). |
+| **[`rules`](./skills/rules)** | Strict fail-fast env policy, Tailwind v4 standards, typography hierarchy, barrel policy, thin route adapters, and props-based architecture guidelines. |
 
 ---
 
@@ -38,10 +36,17 @@ npx skills add AshutoshDM1/skills
 
 ```text
 skills/
-├── modular-nextjs-website/   # Next.js website & marketing architecture playbook
-├── modular-nextjs-webapp/    # Next.js SaaS & web application architecture playbook
-├── modular-react-website/    # React/Vite website architecture playbook
-└── rules/                    # Project rules (strict-env, tailwind-v4)
+├── production-website-codebase/   # Unified Next.js production website skill & sub-skills (references/)
+│   ├── SKILL.md
+│   └── references/
+│       ├── modern-frontend-stack.md
+│       ├── api-service-client.md
+│       ├── data-fetching-client.md
+│       ├── modules-folder-structure.md
+│       ├── shared-folder-structure.md
+│       ├── component-architecture.md
+│       └── modular-seo-structure.md
+└── rules/                         # Project rules (strict-env, tailwind-v4, typography, barrel-policy, thin-route-adapters, props-based-architecture)
 ```
 
 ---

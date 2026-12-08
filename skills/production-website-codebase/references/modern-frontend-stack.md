@@ -1,12 +1,6 @@
----
-name: better-modern-frontend-stack
-description: Audits the project's frontend base stack against modern production standards (shadcn, Hugeicons, motion, Zustand, TanStack Query, Biome/Oxlint, animate-ui). Evaluates modernity, rates existing setups without changing code, prompts users on missing setups, or provides targeted upgrade roadmaps for half-baked stacks.
-license: MIT
----
-
 # Modern Frontend Base Stack Audit & Enforcer
 
-This skill audits, diagnoses, and guides the adoption of a modern, production-grade, anti-slop frontend base stack.
+This sub-skill audits, diagnoses, and guides the adoption of a modern, production-grade, anti-slop frontend base stack.
 
 ---
 
@@ -65,7 +59,7 @@ When running an audit or asked to check the frontend stack:
 - **Output**:
   - Inform the user that the project is running on bare essentials.
   - Present the value proposition in 3 bullet points (AI grounding, no re-rendering bugs, brand polish).
-  - **Ask the user explicitly**: *"Would you like me to scaffold the modern frontend base stack (Shadcn + Hugeicons + Motion + Zustand + TanStack Query)? [Yes/No]"*
+  - **Ask the user explicitly** (using your IDE's interactive choice tool if available): *"Would you like me to scaffold the modern frontend base stack (Shadcn + Hugeicons + Motion + Zustand + TanStack Query)? [Yes/No]"*
   - Wait for user confirmation before executing any install commands.
 
 ---

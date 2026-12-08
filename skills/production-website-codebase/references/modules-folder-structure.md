@@ -1,12 +1,6 @@
----
-name: better-modules-folder-structure
-description: Production-grade Modular Architecture for Next.js web applications. Enforces thin App Router adapters, PascalCase feature modules in src/modules/, flat Components/ for simple pages, and Folds/ architecture for complex landing pages.
-license: MIT
----
+# Modular Next.js Website Architecture (`src/modules/` & `src/app/`)
 
-# Modular Next.js Website Architecture
-
-This skill governs the **modular feature architecture** of Next.js web applications. It enforces clean separation of concerns by keeping `src/app/` strictly as thin route adapters and encapsulating all page UI, state, and sections inside `src/modules/`.
+This sub-skill governs the **modular feature architecture** of Next.js web applications. It enforces clean separation of concerns by keeping `src/app/` strictly as thin route adapters and encapsulating all page UI, state, and sections inside `src/modules/`.
 
 ---
 
@@ -19,6 +13,14 @@ This skill governs the **modular feature architecture** of Next.js web applicati
    - `/blog` $\rightarrow$ `src/modules/Blog/Blog.tsx`
 3. **Thin App Router Adapters**: `src/app/**/page.tsx` must never exceed 8–12 lines. It must not contain inline JSX layout, complex hooks, or business logic. It imports the module and exports the page:
    ```tsx
+   // src/app/page.tsx
+   import { Home } from "@/modules/Home/Home";
+
+   export default function Page() {
+     return <Home />;
+   }
+   ```
+   ```tsx
    // src/app/contact/page.tsx
    import { Contact } from "@/modules/Contact/Contact";
 
@@ -30,7 +32,31 @@ This skill governs the **modular feature architecture** of Next.js web applicati
 
 ---
 
-## 2. The Two Modular Page Patterns
+## 2. Naming Conventions & Import/Export Policies
+
+### Naming Conventions
+- **Module Folders**: Always **PascalCase** (`src/modules/Home`, `src/modules/Contact`, `src/modules/Blog`).
+- **Host Component**: Matches folder name exactly (`Home/Home.tsx`, `Contact/Contact.tsx`).
+- **Fold Folders**: Always **PascalCase** inside `Folds/` (`HeroSection/`, `About/`, `Projects/`, `TechStack/`, `ContactSection/`).
+- **Fold Host Component**: Matches fold directory name (`HeroSection/HeroSection.tsx`).
+
+### Import & Export Policies
+1. **Host Component Export**: Always export the host component cleanly as a named export (or default export if preferred by project):
+   ```tsx
+   export function Home() { ... }
+   ```
+2. **Direct Imports for Simple Pages**: Callers import directly from the component file inside `Components/`:
+   ```tsx
+   import { ContactForm } from "./Components/ContactForm";
+   ```
+3. **Aggregated Imports for Folds**: `Home.tsx` imports all folds from `./Folds`:
+   ```tsx
+   import { HeroSection, About, Projects, Experience } from "./Folds";
+   ```
+
+---
+
+## 3. The Two Modular Page Patterns & Directory Blueprint
 
 ### Pattern A: Simple Pages (Flat `Components/` Subfolder)
 For standard utility pages (Contact, Privacy, Terms, Login) that have 1 to 5 pieces:
@@ -58,7 +84,7 @@ For massive multi-section landing pages (like `Home`) containing 5+ sections:
 
 ```text
 src/modules/Home/
-├── Components/               # UI shared across folds (e.g. SectionBadge, StatPill)
+├── Components/               # UI shared across folds (e.g. SectionBadge, StatPill, SectionDivider)
 ├── Folds/                    # Major page sections
 │   ├── index.ts              # THE ONLY fold barrel export (aggregates all folds)
 │   ├── HeroSection/
@@ -70,8 +96,12 @@ src/modules/Home/
 │   ├── Projects/
 │   │   ├── ProjectCard.tsx   # Sub-view
 │   │   └── Projects.tsx      # Fold Host
-│   └── Experience/
-│       └── Experience.tsx    # Fold Host
+│   ├── TechStack/
+│   │   └── TechStack.tsx     # Fold Host
+│   ├── Experience/
+│   │   └── Experience.tsx    # Fold Host
+│   └── ContactSection/
+│       └── ContactSection.tsx # Fold Host
 └── Home.tsx                  # Main Host Assembler (imports folds from './Folds')
 ```
 
@@ -101,9 +131,9 @@ export { Experience } from "./Experience/Experience";
 
 ---
 
-## 3. Agent Execution Scenarios
+## 4. Agent Execution Scenarios
 
-When an agent is invoked with this skill, it must inspect the repository and determine which of the 3 scenarios applies:
+When this sub-skill is executed, inspect the repository and determine which of the 3 scenarios applies:
 
 ```
                             ┌────────────────────────────┐
@@ -153,6 +183,6 @@ When an agent is invoked with this skill, it must inspect the repository and det
 - **Action**:
   - **STRICTLY DO NOT MODIFY FILES BLINDLY.**
   - Analyze the existing structure and outline a step-by-step modular migration plan.
-  - **Ask the user for explicit confirmation**:
+  - **Ask the user for explicit confirmation** (using your IDE's interactive choice tool if available):
     > *"Your codebase has [N] existing routes and [M] components. A full modular refactor requires restructuring these into `src/modules/`. Would you like me to proceed with migrating [Route X] first, or refactor all routes? [Confirm/Specify Scope]"*
   - Wait for user consent before executing file changes.

@@ -1,12 +1,6 @@
----
-name: better-api-service-client
-description: Production-grade API service layer architecture for Next.js and React applications. Enforces centralized Axios configuration in apiClient.ts, domain-driven PascalCase subdirectories in src/services/, strict payload and response typing (*.type.ts), dedicated service methods (*.service.ts), and a single root barrel export (src/services/index.ts) with zero inner barrel sprawl.
-license: MIT
----
-
 # API Service Client Architecture (`src/services/`)
 
-This skill governs the structure, client setup, and domain organization of API services in `src/services/`. It eliminates ad-hoc fetch calls, enforces centralized error normalization, and mandates clean domain encapsulation.
+This sub-skill governs the structure, client setup, and domain organization of API services in `src/services/`. It eliminates ad-hoc fetch calls, enforces centralized error normalization, and mandates clean domain encapsulation.
 
 ---
 

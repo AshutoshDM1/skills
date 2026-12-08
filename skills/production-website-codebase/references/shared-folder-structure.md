@@ -1,12 +1,6 @@
----
-name: better-shared-folder-structure
-description: Architecture standards, starter block generators, and module integration workflows for src/shared/. Enforces composite brand components, the universal 8 starter blocks (Section, BrandButton, HeaderText, DescriptionText, Loader, ErrorPage, Breadcrumb, Icons), barrel re-exports, and safe reuse inside feature modules.
-license: MIT
----
-
 # Shared Folder Structure Architecture (`src/shared/`)
 
-This skill governs the creation, architecture, and integration of the **Shared Brand Component System** inside `src/shared/`.
+This sub-skill governs the creation, architecture, and integration of the **Shared Brand Component System** inside `src/shared/`.
 
 ---
 
@@ -318,7 +312,7 @@ export * from "./Icons";
 
 ## 4. Integration Workflow with `src/modules/`
 
-Whenever this skill is executed:
+Whenever this sub-skill is executed:
 
 1. **Check & Scaffold `src/shared/`**: Ensure the 8 core blocks and `src/shared/index.ts` exist.
 2. **Scan `src/modules/`**:

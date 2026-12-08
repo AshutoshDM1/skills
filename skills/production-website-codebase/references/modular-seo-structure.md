@@ -1,12 +1,6 @@
----
-name: better-modular-seo-structure
-description: Architecture standards and scaffolding workflows for Next.js SEO & Metadata in src/metadata/. Enforces central site configuration, fail-fast env validation, decoupled per-route Metadata objects, and Schema.org JSON-LD structured data.
-license: MIT
----
-
 # Modular SEO & Metadata Architecture (`src/metadata/`)
 
-This skill governs the configuration, scaffolding, and integration of the **Decoupled SEO & Metadata Architecture** inside `src/metadata/`.
+This sub-skill governs the configuration, scaffolding, and integration of the **Decoupled SEO & Metadata Architecture** inside `src/metadata/`.
 
 ---
 
@@ -211,14 +205,14 @@ export default function Page() {
 
 ## 5. Agent Invocation Workflows
 
-When an agent is invoked with this skill:
+When executing this sub-skill:
 
 1. **Check for `src/metadata/`**:
    - If missing: Scaffold `site.config.ts`, `seo/`, `structuredData/`, and `index.ts`.
    - Ask the user to confirm brand details (brand name, description, twitter handle).
 2. **Adding a New Route**:
    - When creating a new route (e.g. `/contact`), create `src/metadata/seo/contact.ts`.
-   - Re-export in `src/metadata/seo/index.ts`.
+   - Re-export directly in `src/metadata/index.ts` (avoid redundant inner `seo/index.ts` barrels).
    - Bind `export const metadata = contactMetadata;` in `src/app/contact/page.tsx`.
 3. **Auditing Existing Metadata**:
    - Scan for missing canonical links or un-sized OG images.

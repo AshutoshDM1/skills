@@ -1,12 +1,6 @@
----
-name: better-data-fetching-client
-description: Production-grade data-fetching layer with TanStack Query. Covers QueryClient provider configuration, domain-driven custom React hooks in src/hooks/, colocated type contracts, declarative query key factories, and queryClient cache invalidation on mutations.
-license: MIT
----
-
 # Data Fetching Architecture with TanStack Query (`src/hooks/`)
 
-This skill governs asynchronous server-state management using **TanStack Query (v5)** in Next.js web applications. It standardizes query provider initialization, colocates hook data contracts, and separates presentation logic from HTTP calls.
+This sub-skill governs asynchronous server-state management using **TanStack Query (v5)** in Next.js web applications. It standardizes query provider initialization, colocates hook data contracts, and separates presentation logic from HTTP calls.
 
 ---
 

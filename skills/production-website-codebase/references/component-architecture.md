@@ -1,12 +1,6 @@
----
-name: better-component-architecture
-description: Guides the creation and refactoring of UI components following production architecture standards (Compound vs. Props-Based archetypes, Single-File vs. Multi-File thresholds, barrel file rules). Interactively prompts the user to determine the component's scope, archetype, and structure before modifying or generating code.
-license: MIT
----
-
 # Component Architecture & Creation Guide
 
-This skill governs how components are architected, structured, created, and refactored across the codebase. It enforces production-grade boundaries between **Props-Based Orchestrators** (80–90% of UI) and **Compound Components** (10% of UI), while maintaining strict file-size thresholds and barrel import rules.
+This sub-skill governs how components are architected, structured, created, and refactored across the codebase. It enforces production-grade boundaries between **Props-Based Orchestrators** (80–90% of UI) and **Compound Components** (10% of UI), while maintaining strict file-size thresholds and barrel import rules.
 
 ---
 
@@ -110,10 +104,10 @@ The consumer assembles multiple collaborative components together in JSX (*Inver
 
 ## 3. Interactive Agent Execution Workflows (Always Prompt the User)
 
-Whenever an agent is invoked with this skill, it must **never write or move files silently**. It must identify whether the task is **Creation** or **Refactoring** and prompt the user:
+Whenever an agent executes this sub-skill on components, it must **never write or move files silently**. It must identify whether the task is **Creation** or **Refactoring** and prompt the user (using the IDE's interactive choice tool when available):
 
 ### Mode 1: Creating a New Component
-Before generating any files, the agent must ask the user:
+Before generating any files, ask the user:
 1. **Target Location**:
    - `src/shared/[Name]/` (Brand component used across multiple pages)
    - `src/modules/[Feature]/Components/[Name].tsx` (Scoped to a single feature page)
@@ -128,18 +122,18 @@ Before generating any files, the agent must ask the user:
 ---
 
 ### Mode 2: Refactoring an Existing Component
-When invoked on an existing component (e.g. bloated file, messy barrel imports, or architectural drift):
+When auditing/refactoring an existing component (e.g. bloated file, messy barrel imports, or architectural drift):
 1. **Analyze First**:
    - Check line count (is it > 300–500 lines?).
    - Check import patterns (does it have an unnecessary `index.ts` leaking private files?).
    - Check archetype (is it a props-based component masquerading as a compound component?).
 2. **Ask the User Before Executing**:
    Present the diagnostic findings and ask:
-   > *"Component `[Name]` has [X] lines. I propose refactoring it as a **[Props-Based / Compound]** component by:*\n\n"
-   > *1. Breaking out `[SubView1]` and `[SubView2]` as private helpers.*\n"
-   > *2. [Removing / Adding] `index.ts` to follow our barrel policy.*\n"
-   > *3. Updating [N] callers across the codebase.*\n\n"
-   > *"Would you like me to proceed with this plan? [Yes/Customize]"*
+   > *"Component `[Name]` has [X] lines. I propose refactoring it as a **[Props-Based / Compound]** component by:*
+   > *1. Breaking out `[SubView1]` and `[SubView2]` as private helpers.*
+   > *2. [Removing / Adding] `index.ts` to follow our barrel policy.*
+   > *3. Updating [N] callers across the codebase.*
+   > *Would you like me to proceed with this plan? [Yes/Customize]"*
 3. **Execute After Approval**:
    Decompose the files, apply clean TypeScript interfaces, verify that caller imports remain intact, and test for zero regressions.
 
@@ -147,9 +141,9 @@ When invoked on an existing component (e.g. bloated file, messy barrel imports, 
 
 ## 4. Code Review & Enforcement Checklist
 
-<todo checked="false">Default to Props-Based: 80-90% of components should take props, not require manual JSX assembly.</todo>
-<todo checked="false">Single-File First: Keep under 300 lines in a single file before creating multi-file folders.</todo>
-<todo checked="false">No Barrel for Props-Based: Never create index.ts for black-box orchestrators; import from the named file directly.</todo>
-<todo checked="false">Barrel for Compound: Include index.ts when callers need 2+ peer JSX tags.</todo>
-<todo checked="false">Private Colocation: Sub-views, context, and types stay private inside the component directory.</todo>
-<todo checked="false">Prompt User: Always confirm archetype and structure before creating or refactoring components.</todo>
+- [ ] Default to Props-Based: 80–90% of components should take props, not require manual JSX assembly.
+- [ ] Single-File First: Keep under 300 lines in a single file before creating multi-file folders.
+- [ ] No Barrel for Props-Based: Never create `index.ts` for black-box orchestrators; import from the named file directly.
+- [ ] Barrel for Compound: Include `index.ts` when callers need 2+ peer JSX tags.
+- [ ] Private Colocation: Sub-views, context, and types stay private inside the component directory.
+- [ ] Prompt User: Always confirm archetype and structure before creating or refactoring components.
